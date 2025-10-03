@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirm Booking</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 500px;
+            margin: auto;
+        }
+        .box h2 {
+            text-align: center;
+        }
+        .box p {
+            margin: 10px 0;
+        }
+        .box form {
+            text-align: center;
+        }
+        .box button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Confirm Your Booking</h2>
+        <p><strong>Date:</strong> {{ booking_date }}</p>
+        <p><strong>Time:</strong> {{ booking_time }}</p>
+        <p><strong>Queue Time:</strong> {{ queue_time }} minutes</p>
+        <p><strong>Predicted Load:</strong> {{ predicted_load }} kWh</p>
+        <p><strong>Vehicle Type:</strong> {{ vehicle_type }}</p>
+        <p><strong>Station ID:</strong> {{ station_id }}</p>
+        <p><strong>Slot ID:</strong> {{ slot_id }}</p>
+
+        <form action="/payment" method="POST">
+            <input type="hidden" name="booking_date" value="{{ booking_date }}">
+            <input type="hidden" name="booking_time" value="{{ booking_time }}">
+            <input type="hidden" name="predicted_load" value="{{ predicted_load }}">
+            <input type="hidden" name="queue_time" value="{{ queue_time }}">
+            <input type="hidden" name="vehicle_type" value="{{ vehicle_type }}">
+            <input type="hidden" name="station_id" value="{{ station_id }}">
+            <input type="hidden" name="slot_id" value="{{ slot_id }}">
+            <button type="submit">Yes, Book Now</button>
+            <button type="button" onclick="window.location.href='/predict'">No, Go Back</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f5;
+            padding: 40px;
+        }
+
+        .box {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1338;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .note {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #1338;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            background-color: #0f2c;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Your Dashboard</h2>
+        {% if message %}
+            <p class="note">{{ message }}</p>
+        {% else %}
+            <p><strong>Date:</strong> {{ booking_date }}</p>
+            <p><strong>Time:</strong> {{ booking_time }}</p>
+            <p><strong>Queue Time:</strong> {{ queue_time }} mins</p>
+            <p><strong>Vehicle Type:</strong> {{ vehicle_type }}-wheeler</p>
+            <p><strong>Predicted Load:</strong> {{ predicted_load }} kWh</p>
+            <p><strong>Slot ID:</strong> {{ slot_id }}</p>
+        {% endif %}
+        <a href="/predict">
+            <button class="btn">Book a Charging Slot</button>
+        </a>
+    </div>
+</body>
+</html>

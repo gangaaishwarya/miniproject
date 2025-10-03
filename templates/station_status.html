@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EV Station Status</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f4f8;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .status-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+
+        h2 {
+            color: #1338;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-box">
+        <h2>EV Station Load Summary</h2>
+        <p><strong>Yesterday's Load:</strong> {{ yesterday_load }} kWh</p>
+        <p><strong>Station Capacity:</strong> {{ station_capacity }} kWh</p>
+        <p><strong>Balance Energy Left:</strong> {{ balance_energy }} kWh</p>
+    </div>
+</body>
+</html>

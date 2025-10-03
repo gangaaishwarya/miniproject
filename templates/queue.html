@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Queue Preview</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f7fa;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #1338;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 20px 0;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #1338;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: #0f2c;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Estimated Queue Time</h2>
+        <p>Your estimated wait time is <strong>{{ queue_minutes }} minutes</strong>.</p>
+        <p>Would you like to proceed with booking?</p>
+
+        <form method="POST" action="/predict">
+            <input type="hidden" name="battery_capacity" value="{{ battery_capacity }}">
+            <input type="hidden" name="soc" value="{{ soc }}">
+            <input type="hidden" name="charging_time" value="{{ charging_time }}">
+            <input type="hidden" name="temperature" value="{{ temperature }}">
+            <input type="hidden" name="charging_method" value="{{ charging_method }}">
+            <input type="hidden" name="station_rank" value="{{ station_rank }}">
+            <input type="hidden" name="vehicle_type" value="{{ vehicle_type }}">
+            <input type="hidden" name="booking_date" value="{{ booking_date }}">
+            <input type="hidden" name="booking_time" value="{{ booking_time }}">
+            <button type="submit" class="button">Yes, Book Now</button>
+        </form>
+
+        <a href="/logout" class="button">No, Maybe Later</a>
+    </div>
+</body>
+</html>

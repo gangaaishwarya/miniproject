@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            margin-bottom: 10px;
+        }
+
+        .summary {
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .summary p {
+            margin: 6px 0;
+        }
+    </style>
+
+    <script>
+        function validatePaymentForm() {
+            const cardNumber = document.getElementById("card_number").value.trim();
+            const expiryDate = document.getElementById("expiry_date").value;
+            const cvv = document.getElementById("cvv").value.trim();
+            const password = document.getElementById("payment_password").value.trim();
+
+            const cardRegex = /^\d{12}$/;
+            const cvvRegex = /^\d{3}$/;
+
+            if (!cardRegex.test(cardNumber)) {
+                alert("Card number must be exactly 12 digits.");
+                return false;
+            }
+
+            const today = new Date();
+            const [year, month] = expiryDate.split("-");
+            const expiry = new Date(year, month);
+            if (expiry < today) {
+                alert("Card has expired.");
+                return false;
+            }
+
+            if (!cvvRegex.test(cvv)) {
+                alert("CVV must be exactly 3 digits.");
+                return false;
+            }
+
+            if (password.length < 4) {
+                alert("Payment password must be at least 4 characters.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div class="box">
+        <h2>Confirm Payment</h2>
+
+        <div class="summary">
+            <p><strong>Booking Date:</strong> {{ booking_date }}</p>
+            <p><strong>Booking Time:</strong> {{ booking_time }}</p>
+            <p><strong>Vehicle Type:</strong> {{ vehicle_type }}</p>
+            <p><strong>Station ID:</strong> {{ station_id }}</p>
+            <p><strong>Slot ID:</strong> {{ slot_id }}</p>
+            <p><strong>Predicted Load:</strong> {{ predicted_load }} kW</p>
+            <p><strong>Queue Time:</strong> {{ queue_time }} minutes</p>
+            <p><strong>Total Amount:</strong> ₹{{ amount }}</p>
+        </div>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+<form method="POST" action="/payment_success">
+    <input type="hidden" name="battery_capacity" value="{{ battery_capacity }}">
+    <input type="hidden" name="soc" value="{{ soc }}">
+    <input type="hidden" name="queue_time" value="{{ queue_time }}">
+    <input type="hidden" name="predicted_load" value="{{ predicted_load }}">
+    <input type="hidden" name="temperature" value="{{ temperature }}">
+    <input type="hidden" name="charging_method" value="{{ charging_method }}">
+    <input type="hidden" name="station_id" value="{{ station_id }}">
+    <input type="hidden" name="booking_date" value="{{ booking_date }}">
+    <input type="hidden" name="booking_time" value="{{ booking_time }}">
+    <input type="hidden" name="vehicle_type" value="{{ vehicle_type }}">
+    <input type="hidden" name="slot_id" value="{{ slot_id }}">
+    <input type="hidden" name="amount" value="{{ amount }}">
+    <button type="submit">Proceed to Payment</button>
+</form>
+
+    </div>
+</body>
+</html>
+
+

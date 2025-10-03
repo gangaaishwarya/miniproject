@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 40px;
+        }
+
+        .form-box {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1338;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #1338;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #888;
+            margin-top: -8px;
+            margin-bottom: 10px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            color: #1338;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>Create Account</h2>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+      <form method="POST">
+    <input type="text" name="username" placeholder="Full Name" required 
+           pattern="[A-Za-z]+" title="Only alphabets allowed (A–Z, a–z)" 
+           value="{{ request.form.username }}">
+
+    <input type="email" name="email" placeholder="Email Address" required 
+           value="{{ request.form.email }}">
+
+    <input type="text" name="phone" placeholder="Phone Number" required 
+           value="{{ request.form.phone }}">
+
+    <input type="password" name="password" placeholder="Create Password" required>
+
+    <div class="note">Password will be cleared if registration fails for security.</div>
+    <button type="submit">Register</button>
+     </form>
+
+
+        <a href="/login">Already have an account? Login here</a>
+    </div>
+</body>
+</html>

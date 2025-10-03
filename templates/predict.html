@@ -1,0 +1,293 @@
+<!-- <!-- <!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Charging Load Predictor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-image: url("/static/images/electric-vehicle.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+            width: 360px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1338;
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 16px;
+            width: 100%;
+            padding: 8px;
+            background-color: #1338;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 16px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Charging Load Predictor</h2>
+        <form method="POST">
+            <label>Battery (kWh)</label>
+            <input type="number" step="0.1" name="battery_capacity" required>
+
+            <label>Temperature (°C)</label>
+            <input type="number" step="0.1" name="temperature" required>
+
+            <label>State of Charge (%)</label>
+            <input type="number" step="1" min="0" max="100" name="soc" required>
+
+            <label>Charging Time (hours)</label>
+            <input type="number" step="0.1" min="0.1" max="24" name="charging_time" required>
+
+            <label>Charging Method</label>
+            <select name="charging_method" required disabled>
+                <option value="1">Fast</option>
+            </select>
+
+            <label>Station Rank (1–5)</label>
+            <select name="station_rank" required>
+                {% for i in range(1, 6) %}
+                    <option value="{{ i }}">{{ i }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Vehicle Type</label>
+            <select name="vehicle_type" required>
+                <option value="2">Two-Wheeler</option>
+                <option value="4">Four-Wheeler</option>
+            </select>
+
+            <label>Booking Date</label>
+            <input type="date" name="booking_date" required>
+
+            <label>Booking Time</label>
+            <select name="booking_time" required>
+                <option value="">Select a time</option>
+                {% for hour in range(0, 24) %}
+                    {% set time1 = "%02d:00"|format(hour) %}
+                    {% set time2 = "%02d:30"|format(hour) %}
+                    {% set now = now_with_buffer.strftime("%H:%M") %}
+                    <option value="{{ time1 }}" {% if booking_date == current_date and time1 <= now %}disabled{% endif %}>{{ time1 }}</option>
+                    <option value="{{ time2 }}" {% if booking_date == current_date and time2 <= now %}disabled{% endif %}>{{ time2 }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if result %}
+            {% if '⚠️' in result|string %}
+                <div class="result" style="color: red;">{{ result }}</div>
+            {% else %}
+                <div class="result" style="color: green;">🔋 Predicted Load: {{ result }} kW</div>
+            {% endif %}
+        {% endif %}
+
+        {% if show_payment %}
+        <form method="GET" action="/payment">
+    <input type="hidden" name="battery_capacity" value="{{ battery_capacity }}">
+    <input type="hidden" name="temperature" value="{{ temperature }}">
+    <input type="hidden" name="soc" value="{{ soc }}">
+    <input type="hidden" name="charging_time" value="{{ charging_time }}">
+    <input type="hidden" name="charging_method" value="{{ charging_method }}">
+    <input type="hidden" name="station_rank" value="{{ station_rank }}">
+
+    <input type="hidden" name="booking_date" value="{{ booking_date }}">
+    <input type="hidden" name="booking_time" value="{{ booking_time }}">
+    <input type="hidden" name="predicted_load" value="{{ result }}">
+    <input type="hidden" name="vehicle_type" value="{{ vehicle_type }}">
+    <input type="hidden" name="station_id" value="{{ station_id }}">
+    <input type="hidden" name="slot_id" value="{{ slot_id }}">
+    <input type="hidden" name="queue_time" value="{{ queue_time }}">
+    <input type="hidden" name="amount" value="{{ amount }}">
+    <button type="submit">✅ Proceed to Payment</button>
+     </form>
+
+        {% endif %}
+    </div>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Charging Load Predictor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-image: url("/static/images/electric-vehicle.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+            width: 360px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1338;
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 16px;
+            width: 100%;
+            padding: 8px;
+            background-color: #1338;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 16px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Charging Load Predictor</h2>
+        <form method="POST">
+            <label>Battery (kWh)</label>
+            <input type="number" step="0.1" name="battery_capacity" required>
+
+            <label>Temperature (°C)</label>
+            <input type="number" step="0.1" name="temperature" required>
+
+            <label>State of Charge (%)</label>
+            <input type="number" step="1" min="0" max="100" name="soc" required>
+
+            <label>Charging Time (hours)</label>
+            <input type="number" step="0.1" min="0.1" max="24" name="charging_time" required>
+
+            <label>Charging Method</label>
+            <select name="charging_method" required disabled>
+                <option value="1">Fast</option>
+            </select>
+
+            <label>Station Rank (1–5)</label>
+            <select name="station_rank" required>
+                {% for i in range(1, 6) %}
+                    <option value="{{ i }}">{{ i }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Vehicle Type</label>
+            <select name="vehicle_type" required>
+                <option value="2">Two-Wheeler</option>
+                <option value="4">Four-Wheeler</option>
+            </select>
+
+            <label>Booking Date</label>
+            <input type="date" name="booking_date" required>
+
+            <label>Booking Time</label>
+            <select name="booking_time" required>
+                <option value="">Select a time</option>
+                {% for hour in range(0, 24) %}
+                    {% set time1 = "%02d:00"|format(hour) %}
+                    {% set time2 = "%02d:30"|format(hour) %}
+                    {% set now = now_with_buffer.strftime("%H:%M") %}
+                    <option value="{{ time1 }}" {% if booking_date == current_date and time1 <= now %}disabled{% endif %}>{{ time1 }}</option>
+                    <option value="{{ time2 }}" {% if booking_date == current_date and time2 <= now %}disabled{% endif %}>{{ time2 }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if result %}
+            {% if '⚠️' in result|string %}
+                <div class="result" style="color: red;">{{ result }}</div>
+            {% else %}
+                <div class="result" style="color: green;">🔋 Predicted Load: {{ result }} kW</div>
+            {% endif %}
+        {% endif %}
+
+        {% if show_payment %}
+        <form method="GET" action="/payment">
+            <input type="hidden" name="battery_capacity" value="{{ battery_capacity }}">
+            <input type="hidden" name="temperature" value="{{ temperature }}">
+            <input type="hidden" name="soc" value="{{ soc }}">
+            <input type="hidden" name="charging_time" value="{{ charging_time }}">
+            <input type="hidden" name="charging_method" value="{{ charging_method }}">
+            <input type="hidden" name="station_rank" value="{{ station_rank }}">
+            <input type="hidden" name="booking_date" value="{{ booking_date }}">
+            <input type="hidden" name="booking_time" value="{{ booking_time }}">
+            <input type="hidden" name="predicted_load" value="{{ result }}">
+            <input type="hidden" name="vehicle_type" value="{{ vehicle_type }}">
+            <input type="hidden" name="station_id" value="{{ station_id }}">
+            <input type="hidden" name="slot_id" value="{{ slot_id }}">
+            <input type="hidden" name="queue_time" value="{{ queue_time }}">
+            <input type="hidden" name="amount" value="{{ amount }}">
+            <button type="submit">✅ Proceed to Payment</button>
+        </form>
+        {% endif %}
+    </div>
+</body>
+</html>
+
